@@ -10,7 +10,7 @@ plot_reviewed <- function(directory, checks, contrasts) {
        main="A   Clarity AD",bty="l",font.main=2)
   for (j in 1:2) {
     arm <- c("Placebo","Lecanemab")[j]
-    a <- subset(dat,dat$arm==arm)
+    a <- dat[dat$arm == arm, ]  # subset() would compare the arm column with itself
     lines(c(0,a$week),c(0,a$direct),col=cols[j],lwd=2)
     points(a$week,a$observed,pch=c(16,17)[j],col=cols[j],cex=0.82)
   }
@@ -22,7 +22,7 @@ plot_reviewed <- function(directory, checks, contrasts) {
   plot(NA,xlim=c(-.001,.05),ylim=c(0.6,4.65),axes=FALSE,xlab="",ylab="",
        main="B   Add-on effects at week 76",font.main=2)
   axis(1,at=seq(0,.05,.01),labels=format(seq(0,.05,.01),nsmall=2))
-  axis(2,at=1:4,labels=c("Amyloid only","Plaque emphasis","Primary","Tau emphasis"),tick=FALSE,cex.axis=.85)
+  axis(2,at=1:4,labels=c("Amyloid only","Plaque emphasis","Reference","Tau emphasis"),tick=FALSE,cex.axis=.85)
   abline(v=0,col="grey65")
   for (j in 1:2) {
     d <- subset(contrasts,arm==c("Double","Triple")[j])

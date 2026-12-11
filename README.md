@@ -24,7 +24,7 @@ The reference run used R 4.4.3 on 64-bit Windows, mrgsolve 1.6.1, dplyr 1.2.0 an
 | What varied across the 300 simulated subjects? | [Paired add-on outcomes](reference_results/paired_addons.csv), [summary quantiles](reference_results/paired_summary.csv), [simulated PET measurements](reference_results/pet_subjects.csv) |
 | How were the figure and four-model table made? | [Figure code](R/reviewed_figure.R), [reference figure](reference_results/figure1_clinical_checks.png), [table extraction](make_table2.R) |
 
-`reference_results/` contains the outputs from analysis run `run-afd04a87333d` plus the Table 2 extraction. The four original analysis files are identified by their [source hashes](reference_results/source_hashes.csv). To inspect Table 2 independently, run `Rscript make_table2.R reference_results`; to extract it from another completed run, supply that run's directory instead.
+`reference_results/` contains the outputs from analysis run `run-afd04a87333d` plus the Table 2 extraction. The four original analysis files are identified by their [source hashes](reference_results/source_hashes.csv). After run `run-afd04a87333d`, `R/reviewed_figure.R` was corrected so that the Clarity AD placebo series is drawn in its own color and symbol, and the primary mapping is labeled Reference as in the manuscript. The reference figure and the `reviewed_figure.R` entry in the source hashes come from the corrected code. No numeric output changed. To inspect Table 2 independently, run `Rscript make_table2.R reference_results`; to extract it from another completed run, supply that run's directory instead.
 
 ## Interpretation and data provenance
 
