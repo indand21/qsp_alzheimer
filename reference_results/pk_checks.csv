@@ -1,0 +1,11 @@
+quantity,observed,predicted
+Donanemab half-life (d),12.1,12.1
+Lecanemab half-life (d),NA,6.069721256795197
+Etalanetug half-life (d),20.6,20.600000000000005
+Sitagliptin half-life (h),12.4,12.4
+Sitagliptin AUC (uM*h),8.52,8.519802295032914
+Sitagliptin Cmax (uM),0.95,0.9499989161770103
+Etalanetug first 1500 mg Cmax (mg/L),83.9,83.6759826471515
+Etalanetug first 1500 mg AUC to 672 h (mg*h/L),12800,17549.20534905167
+GLP-1 trough fold,NA,1.7450138246646052
+GLP-1 peak fold,NA,2.2720508295966146

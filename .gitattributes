@@ -1,0 +1,5 @@
+# Keep the original analysis bytes used for the published source hashes.
+R/*.R -text
+R/*.cpp -text
+reference_results/*.csv -text
+*.png binary
