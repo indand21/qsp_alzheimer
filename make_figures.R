@@ -10,6 +10,7 @@ plot_model_structure(directory)
 plot_reviewed(directory, read_output("clinical_checks.csv"), read_output("representative_addons.csv"))
 plot_tau_transfer(directory, read_output("tau_transfer_trajectories.csv"), read_output("clinical_parameters.csv"))
 plot_pet_stopping(directory, read_output("pet_subjects.csv"), read_output("pet_stopping_checks.csv"))
-plot_fluid_fit(directory, read_output("study103_fluid_tau.csv"), read_output("fluid_biomarker_fit.csv"))
+plot_fluid_fit(directory, read_output("study103_fluid_tau.csv"), read_output("fluid_biomarker_fit.csv"),
+               read_output("study103_week108_check.csv"))
 plot_paired_increments(directory, read_output("paired_addons.csv"))
 message("Wrote six figures to ", directory)

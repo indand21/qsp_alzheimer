@@ -113,26 +113,34 @@ plot_tau_transfer <- function(directory, traj, coeffs) {
 }
 
 # ------------------------------------------------------- Additional file 1
-plot_fluid_fit <- function(directory, s103, fit) {
-  png(file.path(directory, "figureS2_fluid_tau_fit.png"), width=1700, height=1150, res=210)
+plot_fluid_fit <- function(directory, s103, fit, held_out) {
+  png(file.path(directory, "figureS2_fluid_tau_fit.png"), width=2100, height=1150, res=210)
   on.exit(dev.off())
   par(mar=c(4.2, 4.6, 1.4, 1.2), mgp=c(2.6, 0.7, 0), las=1, family="sans")
   reduction <- 100 * (1 - s103$fluid_tau)
-  plot(NA, xlim=c(0, 37), ylim=c(0, 70), xlab="Week", ylab="Reduction from baseline (%)",
+  plot(NA, xlim=c(0, 110), ylim=c(0, 75), xlab="Week", ylab="Reduction from baseline (%)",
        bty="l", xaxt="n")
-  axis(1, at=seq(0, 36, 6))
+  axis(1, at=seq(0, 108, 12))
   abline(h=seq(0, 70, 10), col=fig_grid, lwd=0.8)
-  blocks <- data.frame(start=c(0, 12, 24), end=c(12, 24, 36), dose=c("750 mg", "1,500 mg", "3,000 mg"))
-  for (i in 1:3) {
-    rect(blocks$start[i], 64, blocks$end[i], 70, col=c("#eef4fc", "#dbe9fb", "#c6dcf8")[i], border=NA)
-    text(mean(c(blocks$start[i], blocks$end[i])), 67, blocks$dose[i], cex=0.7, col=fig_ink)
+  blocks <- data.frame(start=c(0, 12, 24, 36), end=c(12, 24, 36, 108),
+                       dose=c("750 mg", "1,500 mg", "3,000 mg", "4,500 mg"))
+  fills <- c("#eef4fc", "#dbe9fb", "#c6dcf8", "#b1cff5")
+  for (i in 1:4) {
+    rect(blocks$start[i], 69, blocks$end[i], 75, col=fills[i], border=NA)
+    text(mean(c(blocks$start[i], blocks$end[i])), 72, blocks$dose[i], cex=0.66, col=fig_ink)
   }
   lines(s103$week, reduction, col=fig_blue, lwd=2)
   points(fit$week, 100*fit$observed, pch=18, cex=1.5, col=fig_ink)
   text(fit$week, 100*fit$observed, sprintf("observed %.1f%%\nn = %d", 100*fit$observed, fit$n),
        pos=c(2, 1), cex=0.66, col=fig_ink, offset=0.9)
-  legend("topleft", inset=c(0.01, 0.12), c("Model, CSF-linked pool", "Study 103 mean"),
-         col=c(fig_blue, fig_ink), lty=c(1, NA), pch=c(NA, 18), lwd=2, bty="n", cex=0.72)
+  held_out <- held_out[held_out$late_dose_mg == 4500, ]
+  points(held_out$week, 100*held_out$observed, pch=5, cex=1.3, lwd=1.6, col=fig_ink)
+  text(held_out$week + 1, 100*held_out$observed - 3.5,
+       sprintf("observed %.1f%%, n = %d\nnot used in fitting", 100*held_out$observed, held_out$n),
+       adj=c(1, 1), cex=0.66, col=fig_ink)
+  legend("topleft", inset=c(0.01, 0.1), c("Model, CSF-linked pool", "Study 103 mean, fitted",
+         "Study 103 mean, held out"), col=c(fig_blue, fig_ink, fig_ink), lty=c(1, NA, NA),
+         pch=c(NA, 18, 5), lwd=c(2, 1, 1.6), bty="n", cex=0.72)
 }
 
 plot_pet_stopping <- function(directory, subjects, checks) {

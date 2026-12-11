@@ -2,10 +2,12 @@
 # Run from the repository root after a completed analysis run:
 #   Rscript R/tau_transfer_trajectories.R reference_results
 # The script reads the fitted parameters of that run (model_parameters.csv and
-# calibration_diagnostics.csv) and writes two tables into the same directory:
+# calibration_diagnostics.csv) and writes three tables into the same directory:
 #   tau_transfer_trajectories.csv  representative TRAILBLAZER-ALZ 2 profile, donanemab
 #                                  alone and with etalanetug at brain transfer 0, 0.5, 1
-#   study103_fluid_tau.csv         CSF-linked tau during the Study 103 dose escalation
+#   study103_fluid_tau.csv         CSF-linked tau during the Study 103 dosing to week 108
+#   study103_week108_check.csv     week-108 pTau217 reduction, not used in fitting, with the
+#                                  dose after week 36 at 4,500 mg (as reported) or 3,000 mg
 suppressPackageStartupMessages({ library(mrgsolve); library(dplyr) })
 args <- commandArgs(trailingOnly = TRUE)
 run_dir <- if (length(args)) args[1] else "reference_results"
@@ -53,12 +55,27 @@ trajectories <- bind_rows(lapply(arms, function(a) {
 }))
 readr::write_csv(trajectories, file.path(run_dir, "tau_transfer_trajectories.csv"))
 
-# Study 103: three infusions each at 750, 1,500 and 3,000 mg every four weeks.
-e_amt <- rep(c(750,1500,3000),each=3)
-e103 <- ev(amt=e_amt,rate=e_amt,cmt=7,time=seq(0,32,4)*hour_week)
+# Study 103 cohort A: three infusions each at 750, 1,500 and 3,000 mg every four weeks
+# (the fitted period, to week 36), then 4,500 mg every four weeks as 2-hour infusions
+# through week 104. Doses after week 36 do not change the fitted week-12 and week-36 values.
+# Individual dosing after week 36 was not reported, so the week-108 check is repeated with
+# the dose held at 3,000 mg.
+study103_events <- function(late_mg) {
+  weeks <- seq(0, 104, 4)
+  amt <- c(rep(c(750,1500,3000),each=3), rep(late_mg, length(weeks) - 9))
+  hours <- ifelse(amt == 4500, 2, 1)
+  ev(amt=amt,rate=amt/hours,cmt=7,time=weeks*hour_week)
+}
 base <- profile()
-study103 <- simulate(e103, 36, base) %>%
+study103 <- simulate(study103_events(4500), 108, base) %>%
   transmute(week=time/hour_week, fluid_tau=FluidTau/base$pTau_init,
             etalanetug_mg_per_l=CpE)
 readr::write_csv(study103, file.path(run_dir, "study103_fluid_tau.csv"))
-cat("Wrote tau_transfer_trajectories.csv and study103_fluid_tau.csv to", run_dir, "\n")
+# Published week-108 mean reduction in CSF pTau217 (n = 2), held out from the fit.
+at_3000 <- simulate(study103_events(3000), 108, base)
+week108 <- tibble(late_dose_mg=c(4500, 3000), week=108, n=2, observed=0.579,
+                  model=c(1 - study103$fluid_tau[study103$week == 108],
+                          1 - at_3000$FluidTau[at_3000$time == 108*hour_week]/base$pTau_init))
+readr::write_csv(week108, file.path(run_dir, "study103_week108_check.csv"))
+cat("Wrote tau_transfer_trajectories.csv, study103_fluid_tau.csv and study103_week108_check.csv to",
+    run_dir, "\n")
