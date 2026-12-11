@@ -8,7 +8,7 @@ Aaja Alex, Abhishek Anil, Archana A S, Sayantan Shankar Roy and Anand Srinivasan
 
 Anti-amyloid antibodies slow but do not halt decline in early Alzheimer disease, and a fall in fluid tau has not always meant clinical benefit for anti-tau antibodies. Four clinical mappings calibrated to the same TRAILBLAZER-ALZ 2 outcomes predicted similar lecanemab-placebo differences in Clarity AD (0.371 to 0.381 CDR-SB points versus 0.45 observed), yet projected week-76 etalanetug benefits of zero to 0.046 points (reference mapping, 0.021). Detecting even the largest of these with the CDR-SB alone would need about 53,000 participants per arm, so combination trials will depend on biomarkers that track brain tau pathology.
 
-The manuscript's data availability statement cites a specific commit of this repository; any later commits change documentation only. The full model equations and the parameter table with sources are in Additional file 1 of the manuscript.
+The manuscript's data availability statement cites commit [48d9484](https://github.com/indand21/qsp_alzheimer/tree/48d9484f22736d83b711bd1e03393ebf9e702051). Later commits change documentation only. The full model equations and the parameter table with sources are in Additional file 1 of the manuscript.
 
 | Manuscript item | Reference output | Code |
 | --- | --- | --- |
