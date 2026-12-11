@@ -1,9 +1,9 @@
-# Clinical benchmark and structural sensitivity figure for the revised manuscript.
+# Clinical benchmark and structural sensitivity figure (manuscript Figure 2).
 plot_reviewed <- function(directory, checks, contrasts) {
-  png(file.path(directory,"figure1_clinical_checks.png"),width=2100,height=970,res=210)
+  png(file.path(directory,"figure2_clinical_checks.png"),width=2100,height=970,res=210)
   on.exit(dev.off())
   layout(matrix(1:2,nrow=1), widths=c(1,1.03))
-  cols <- c("#28608B","#A94C28")
+  cols <- c("#257de0","#f47230")
   par(mar=c(4.3,4.5,2.5,1.3),mgp=c(2.55,0.8,0),las=1,cex=0.96)
   dat <- subset(checks,study=="Clarity AD" & mapping=="Primary")
   plot(NA,xlim=c(0,80),ylim=c(0,2.3),xlab="Elapsed weeks",ylab="CDR-SB change",

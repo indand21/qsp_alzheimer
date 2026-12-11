@@ -6,6 +6,12 @@ rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript
 status <- system2(rscript, c("make_table2.R", shQuote(final_dir)))
 if (status != 0L) stop("Could not rebuild the mapping comparison")
 
+# Time courses for Figure 3 and Figure S2, then all manuscript and supplementary figures.
+status <- system2(rscript, c("R/tau_transfer_trajectories.R", shQuote(final_dir)))
+if (status != 0L) stop("Could not simulate the tau transfer time courses")
+status <- system2(rscript, c("make_figures.R", shQuote(final_dir)))
+if (status != 0L) stop("Could not draw the figures")
+
 reference <- "reference_results"
 tables <- list.files(reference, pattern = "[.]csv$")
 generated <- list.files(final_dir, pattern = "[.]csv$")
