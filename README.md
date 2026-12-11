@@ -2,6 +2,28 @@
 
 This repository contains the quantitative systems pharmacology model used to ask what a cerebrospinal fluid tau response can tell us about adding etalanetug to donanemab in early symptomatic Alzheimer disease. Sitagliptin is a secondary exploratory add-on. The clinical observations are published group summaries. All individual-level rows in the outputs are synthetic.
 
+## Manuscript
+
+Aaja Alex, Abhishek Anil, Archana A S, Sayantan Shankar Roy and Anand Srinivasan (Department of Pharmacology, All India Institute of Medical Sciences, Bhubaneswar). *What can cerebrospinal fluid tau tell us about the clinical benefit of adding etalanetug to donanemab? A quantitative systems pharmacology study in early symptomatic Alzheimer disease.* Manuscript prepared for journal submission, December 2026.
+
+Anti-amyloid antibodies slow but do not halt decline in early Alzheimer disease, and a fall in fluid tau has not always meant clinical benefit for anti-tau antibodies. Four clinical mappings calibrated to the same TRAILBLAZER-ALZ 2 outcomes predicted similar lecanemab-placebo differences in Clarity AD (0.371 to 0.381 CDR-SB points versus 0.45 observed), yet projected week-76 etalanetug benefits of zero to 0.046 points (reference mapping, 0.021). Detecting even the largest of these with the CDR-SB alone would need about 53,000 participants per arm, so combination trials will depend on biomarkers that track brain tau pathology.
+
+The manuscript's data availability statement cites commit [cd858bd](https://github.com/indand21/qsp_alzheimer/tree/cd858bd4cf2d6b4cb113ea7c4384380561663fc3). Later commits change documentation only. The full model equations and the parameter table with sources are in Additional file 1 of the manuscript.
+
+| Manuscript item | Reference output | Code |
+| --- | --- | --- |
+| Equations 1 to 5 | [effective parameters](reference_results/model_parameters.csv) | [C++ model](R/reviewed_model.cpp), [analysis](R/reviewed_analysis.R) |
+| Table 1 | [clinical checks](reference_results/clinical_checks.csv), [arm endpoints](reference_results/representative_addons.csv) | [analysis](R/reviewed_analysis.R) |
+| Table 2 | [four-mapping comparison](reference_results/table2_mapping_comparison.csv) | [table extraction](make_table2.R) |
+| Figure 1 | [model structure](reference_results/figure1_model_structure.png) | [figure code](R/supplementary_figures.R) |
+| Figure 2 | [Clarity AD transfer and add-on increments](reference_results/figure2_clinical_checks.png) | [figure code](R/reviewed_figure.R) |
+| Figure 3 | [tau under three transfer assumptions](reference_results/figure3_tau_transfer.png), [time courses](reference_results/tau_transfer_trajectories.csv) | [simulation](R/tau_transfer_trajectories.R), [figure code](R/supplementary_figures.R) |
+| Tables S1 and S2 | [effective parameters](reference_results/model_parameters.csv), [clinical coefficients](reference_results/clinical_parameters.csv) | [analysis](R/reviewed_analysis.R) |
+| Table S4, Figure S1 | [PET stopping checks](reference_results/pet_stopping_checks.csv), [simulated PET](reference_results/pet_subjects.csv), [figure](reference_results/figureS1_pet_stopping.png) | [analysis](R/reviewed_analysis.R), [figure code](R/supplementary_figures.R) |
+| Figure S2 | [Study 103 fit](reference_results/fluid_biomarker_fit.csv), [time course](reference_results/study103_fluid_tau.csv), [figure](reference_results/figureS2_fluid_tau_fit.png) | [simulation](R/tau_transfer_trajectories.R), [figure code](R/supplementary_figures.R) |
+| Tables S5 to S7 | [transfer scenarios](reference_results/transfer_scenarios.csv), [tissue kinetics](reference_results/tissue_kinetics_sensitivity.csv), [clearance sensitivity](reference_results/etalanetug_pk_sensitivity.csv) | [analysis](R/reviewed_analysis.R) |
+| Figure S3 | [paired increments](reference_results/paired_addons.csv), [quantiles](reference_results/paired_summary.csv), [figure](reference_results/figureS3_paired_increments.png) | [figure code](R/supplementary_figures.R) |
+
 ## Reproduce the analysis
 
 Clone or download the repository, open a terminal in its root directory, and run:
